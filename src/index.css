@@ -1,0 +1,254 @@
+/* =========================
+   RESET GLOBAL
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   VARIABLES Y BASE
+========================= */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: dark;
+  background-color: #1e1e1e;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* =========================
+   BODY FULL RESPONSIVE
+========================= */
+body {
+  width: 100%;
+  min-height: 100vh;
+  background: #1e1e1e;
+}
+
+/* CONTENEDOR PRINCIPAL */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+/* =========================
+   NAVBAR (DRILLOmovies)
+========================= */
+.navbar {
+  width: 100%;
+  background: #2ecc12;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 50px;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+/* LOGO */
+.logo {
+  font-size: 42px;
+  font-weight: 800;
+  color: white;
+  letter-spacing: 1px;
+}
+
+/* CONTENEDOR BOTONES NAV */
+.nav-links {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+/* =========================
+   BOTONES BONITOS (MEJORADOS)
+========================= */
+.nav-links button {
+  background: #121212;
+  color: #ffffff;
+  border: 2px solid transparent;
+  padding: 12px 26px;
+  border-radius: 999px; /* estilo moderno pill */
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+.nav-links button:hover {
+  background: linear-gradient(135deg, #000000, #1f1f1f);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.nav-links button:active {
+  transform: scale(0.97);
+}
+
+/* BOTÓN ACTIVO (opcional) */
+.nav-links button.active {
+  background: #000;
+  border: 2px solid #2ecc12;
+  box-shadow: 0 0 18px rgba(46, 204, 18, 0.4);
+}
+
+/* =========================
+   GRID DE PELÍCULAS
+========================= */
+.movies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 45px; /* MÁS espacio entre posters */
+  padding-top: 50px;
+  padding-bottom: 60px; /* MÁS espacio vertical */
+  width: 100%;
+}
+
+/* =========================
+   CARD DE PELÍCULA (ESTILO CINE)
+========================= */
+.movie-card {
+  background: #2a2a2a;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid #444;
+  transition: all 0.35s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-bottom: 20px; /* más espacio vertical */
+}
+
+/* EFECTO HOVER CINEMATOGRÁFICO */
+.movie-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.7);
+  border-color: #2ecc12;
+}
+
+/* =========================
+   IMÁGENES (NO SE CORTAN)
+========================= */
+.movie-card img {
+  width: 100%;
+  height: auto; /* CLAVE para que no se corten */
+  aspect-ratio: 2 / 3; /* formato póster de cine */
+  object-fit: contain; /* muestra imagen completa */
+  background-color: #000; /* relleno elegante */
+  padding: 12px; /* espacio alrededor de la imagen */
+}
+
+/* =========================
+   INFORMACIÓN DE LA CARD
+========================= */
+.movie-info {
+  padding: 20px 20px 25px;
+  text-align: center;
+}
+
+/* TÍTULO DE PELÍCULA */
+.movie-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: #ffffff;
+}
+
+/* =========================
+   BOTÓN VER DETALLE (PREMIUM)
+========================= */
+.btn-detalle {
+  background: linear-gradient(135deg, #ffc107, #ff9800);
+  color: #000;
+  border: none;
+  padding: 12px 26px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-detalle:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 25px rgba(255, 193, 7, 0.6);
+}
+
+.btn-detalle:active {
+  transform: scale(0.95);
+}
+
+/* =========================
+   TIPOGRAFÍA GENERAL
+========================= */
+h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  text-align: center;
+}
+
+p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+@media (max-width: 1024px) {
+  .logo {
+    font-size: 32px;
+  }
+
+  .navbar {
+    padding: 20px 30px;
+  }
+
+  .movies-grid {
+    gap: 35px;
+  }
+}
+
+/* =========================
+   RESPONSIVE MÓVIL
+========================= */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .nav-links button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+
+  .movies-grid {
+    grid-template-columns: 1fr; /* una película por fila */
+    gap: 30px;
+    padding-top: 30px;
+  }
+
+  .movie-card img {
+    aspect-ratio: 2 / 3;
+    padding: 10px;
+  }
+
+  .movie-title {
+    font-size: 18px;
+  }
+}
