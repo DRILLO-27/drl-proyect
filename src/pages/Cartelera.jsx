@@ -1,6 +1,24 @@
+import { useNavigate } from "react-router-dom"
 import MovieCard from "../components/MovieCard"
 
-function Cartelera({ cambiarVista }) {
+function Cartelera() {
+  const navigate = useNavigate()
+
+  const peliculasCartelera = [
+    {
+      id: 101,
+      titulo: "Shingeki No Kyojin: The Final Season",
+      imagen: "https://m.media-amazon.com/images/M/MV5BMzVhOGMzYzQtNzgyMi00NjZmLWEzYjUtMjQ2NDE3Njk4MmRkXkEyXkFqcGc@._V1_.jpg",
+      descripcion: "La batalla final por la humanidad ha comenzado."
+    },
+    {
+      id: 102,
+      titulo: "Bob Esponja: Al Rescate",
+      imagen: "https://m.media-amazon.com/images/M/MV5BNjAyZDQwOTktZjc0Yi00MzNjLWI1NmUtODI2ZjJmYWRjOTA3XkEyXkFqcGc@._V1_.jpg",
+      descripcion: "Bob Esponja y Patricio viven una nueva aventura submarina."
+    }
+  ]
+
   return (
     <main
       style={{
@@ -12,20 +30,16 @@ function Cartelera({ cambiarVista }) {
         padding: "16px"
       }}
     >
-      <MovieCard
-        title="Shingeki No Kyojin: The Final Season"
-        image="https://m.media-amazon.com/images/M/MV5BMzVhOGMzYzQtNzgyMi00NjZmLWEzYjUtMjQ2NDE3Njk4MmRkXkEyXkFqcGc@._V1_.jpg"
-        onVerDetalle={() => cambiarVista("detalle")}
-      />
-
-      <MovieCard
-        title="Bob Esponja: Al Rescate"
-        image="https://m.media-amazon.com/images/M/MV5BNjAyZDQwOTktZjc0Yi00MzNjLWI1NmUtODI2ZjJmYWRjOTA3XkEyXkFqcGc@._V1_.jpg"
-        onVerDetalle={() => cambiarVista("detalle")}
-      />
+      {peliculasCartelera.map((pelicula) => (
+        <MovieCard
+          key={pelicula.id}
+          title={pelicula.titulo}
+          image={pelicula.imagen}
+          onVerDetalle={() => navigate('/detalle', { state: { pelicula } })}
+        />
+      ))}
     </main>
   )
 }
 
-// Exportamos la vista
 export default Cartelera

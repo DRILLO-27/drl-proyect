@@ -1,41 +1,37 @@
-// Hook de React para manejar estado
-import { useState } from "react"
-
-// Componentes
+import { Routes, Route } from "react-router-dom"
 import Header from "./components/Header"
+import Footer from "./components/Footer"
 
-// Vistas
 import Home from "./pages/Home"
 import Cartelera from "./pages/Cartelera"
 import Alimentos from "./pages/Alimentos"
 import Extras from "./pages/Extras"
 import Detalle from "./pages/Detalle"
+import Nosotros from "./pages/Nosotros"
+import Terminos from "./pages/Terminos"
+import Factura from "./pages/Factura"
 
 function App() {
-  // Estado que controla qué vista se muestra
-  const [vistaActual, setVistaActual] = useState("home")
-
   return (
-    // Contenedor raíz de la aplicación
-    <div style={{ minHeight: "100vh" }}>
-      {/* Header puede cambiar la vista */}
-      <Header cambiarVista={setVistaActual} />
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+      <Header />
 
-      {/* Renderizado condicional de vistas */}
-      {vistaActual === "home" && <Home cambiarVista={setVistaActual} />}
-      {vistaActual === "cartelera" && (
-        <Cartelera cambiarVista={setVistaActual} />
-      )}
-      {vistaActual === "alimentos" && (
-        <Alimentos cambiarVista={setVistaActual} />
-      )}
-      {vistaActual === "extras" && (
-        <Extras cambiarVista={setVistaActual} />
-      )}
-      {vistaActual === "detalle" && <Detalle />}
+      <main style={{ flex: "1 0 auto" }}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/cartelera" element={<Cartelera />} />
+          <Route path="/alimentos" element={<Alimentos />} />
+          <Route path="/extras" element={<Extras />} />
+          <Route path="/detalle" element={<Detalle />} />
+          <Route path="/nosotros" element={<Nosotros />} />
+          <Route path="/terminos" element={<Terminos />} />
+          <Route path="/factura" element={<Factura />} />
+        </Routes>
+      </main>
+
+      <Footer />
     </div>
   )
 }
 
-// Exportamos App
 export default App

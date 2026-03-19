@@ -1,4 +1,8 @@
-function Header({ cambiarVista }) {
+import { useNavigate } from "react-router-dom"
+
+function Header() {
+  const navigate = useNavigate()
+
   return (
     <header
       style={{
@@ -25,19 +29,19 @@ function Header({ cambiarVista }) {
             gap: "24px"
           }}
         >
-          <button onClick={() => cambiarVista("home")}>
+          <button onClick={() => navigate("/")}>
             Inicio
           </button>
 
-          <button onClick={() => cambiarVista("cartelera")}>
+          <button onClick={() => navigate("/cartelera")}>
             Cartelera
           </button>
 
-          <button onClick={() => cambiarVista("alimentos")}>
+          <button onClick={() => navigate("/alimentos")}>
             Alimentos
           </button>
 
-          <button onClick={() => cambiarVista("extras")}>
+          <button onClick={() => navigate("/extras")}>
             Extras
           </button>
         </nav>
