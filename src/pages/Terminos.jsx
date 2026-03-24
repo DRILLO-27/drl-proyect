@@ -1,10 +1,9 @@
 function Terminos() {
     return (
         <main
+            className="container"
             style={{
                 maxWidth: "1000px",
-                margin: "0 auto",
-                padding: "60px 20px",
                 minHeight: "60vh",
                 display: "flex",
                 flexDirection: "column",

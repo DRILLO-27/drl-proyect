@@ -1,17 +1,14 @@
 import { useState } from "react"
 import { useLocation } from "react-router-dom"
 
-// Vista de detalle de una película
 function Detalle() {
   const location = useLocation()
   const pelicula = location.state?.pelicula
 
-  // Estados para el formulario (extra profesional para tu proyecto)
   const [nombre, setNombre] = useState("")
   const [cantidadBoletos, setCantidadBoletos] = useState(1)
   const [mensaje, setMensaje] = useState("")
 
-  // Si no hay película seleccionada
   if (!pelicula) {
     return (
       <main style={{ padding: "24px", textAlign: "center" }}>
@@ -21,7 +18,6 @@ function Detalle() {
     )
   }
 
-  // Evento de compra
   function manejarCompra(e) {
     e.preventDefault()
 
@@ -29,41 +25,30 @@ function Detalle() {
       `Gracias ${nombre}, compraste ${cantidadBoletos} boleto(s) para ${pelicula.titulo}`
     )
 
-    // Limpiar formulario
     setNombre("")
     setCantidadBoletos(1)
   }
 
   return (
-    <main
-      style={{
-        padding: "24px",
-        maxWidth: "800px",
-        margin: "0 auto"
-      }}
-    >
-      {/* Título dinámico */}
+    <main className="container" style={{ maxWidth: "800px" }}>
       <h2>{pelicula.titulo}</h2>
 
-      {/* Imagen dinámica */}
       <img
         src={pelicula.imagen}
         alt={pelicula.titulo}
         style={{
           width: "100%",
-          borderRadius: "12px", // más bonito que el del profe
+          borderRadius: "12px",
           marginBottom: "16px"
         }}
       />
 
-      {/* Descripción dinámica */}
       <p style={{ fontSize: "18px", lineHeight: "1.6" }}>
         {pelicula.descripcion}
       </p>
 
       <hr style={{ margin: "24px 0" }} />
 
-      {/* Sección de compra (le gusta mucho a los profes) */}
       <h3>Comprar boletos 🍿</h3>
 
       <form onSubmit={manejarCompra}>

@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
-import "./Carousel.css"
+import "../styles/Carousel.css"
 
 function Carousel({ movies }) {
     const [currentIndex, setCurrentIndex] = useState(0)

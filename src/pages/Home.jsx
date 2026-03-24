@@ -2,22 +2,15 @@ import { useState } from "react"
 import { useNavigate } from "react-router-dom"
 import MovieCard from "../components/MovieCard"
 import Carousel from "../components/Carousel"
-import peliculas from "../detalles.json"
+import peliculas from "../data/peliculas.json"
 
 function Home() {
   const navigate = useNavigate()
 
-  // Interacción dinámica extra (mostrar/ocultar descripción)
   const [mostrarDescripcion, setMostrarDescripcion] = useState(false)
 
   return (
-    <main
-      style={{
-        maxWidth: "1400px",
-        margin: "0 auto",
-        padding: "20px"
-      }}
-    >
+    <main className="container">
       {/* SECCIÓN PRINCIPAL CON EL CARRUSEL */}
       <Carousel movies={peliculas} />
 
@@ -50,12 +43,7 @@ function Home() {
       </div>
 
       {/* GRID DE PELÍCULAS */}
-      <div style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-        gap: "35px",
-        paddingBottom: "50px"
-      }}>
+      <div className="movies-grid">
         {peliculas.map((pelicula) => (
           <div key={pelicula.id} style={{ display: "flex", flexDirection: "column" }}>
             <MovieCard

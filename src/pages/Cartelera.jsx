@@ -1,35 +1,12 @@
 import { useNavigate } from "react-router-dom"
 import MovieCard from "../components/MovieCard"
+import peliculasCartelera from "../data/cartelera.json"
 
 function Cartelera() {
   const navigate = useNavigate()
 
-  const peliculasCartelera = [
-    {
-      id: 101,
-      titulo: "Shingeki No Kyojin: The Final Season",
-      imagen: "https://m.media-amazon.com/images/M/MV5BMzVhOGMzYzQtNzgyMi00NjZmLWEzYjUtMjQ2NDE3Njk4MmRkXkEyXkFqcGc@._V1_.jpg",
-      descripcion: "La batalla final por la humanidad ha comenzado."
-    },
-    {
-      id: 102,
-      titulo: "Bob Esponja: Al Rescate",
-      imagen: "https://m.media-amazon.com/images/M/MV5BNjAyZDQwOTktZjc0Yi00MzNjLWI1NmUtODI2ZjJmYWRjOTA3XkEyXkFqcGc@._V1_.jpg",
-      descripcion: "Bob Esponja y Patricio viven una nueva aventura submarina."
-    }
-  ]
-
   return (
-    <main
-      style={{
-        maxWidth: "1200px",
-        margin: "0 auto",
-        display: "grid",
-        gridTemplateColumns: "repeat(auto-fit, minmax(250px, 1fr))",
-        gap: "16px",
-        padding: "16px"
-      }}
-    >
+    <main className="movies-grid container">
       {peliculasCartelera.map((pelicula) => (
         <MovieCard
           key={pelicula.id}
